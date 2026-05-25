@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <title>Validação de E-mail com Expressões Regulares</title>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <span class="tag">Resolvendo problemas com Expressões Regulares</span>
+      <h1>Validação de E-mail com Regex</h1>
+      <p>
+        Este trabalho apresenta uma proposta simples para resolver um problema comum em projetos de software: validar se um endereço de e-mail foi digitado em um formato aceitável antes de ser enviado ou armazenado pelo sistema.
+      </p>
+      <a href="#teste" class="btn">Testar validação</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h2 class="section-title">1. Situação profissional</h2>
+      <div class="text-box">
+        <p>
+          Em um projeto de software, a equipe identificou problemas na validação de e-mails informados pelos usuários. Como o e-mail é utilizado em cadastros, recuperação de senha, notificações e comunicação com o cliente, dados preenchidos incorretamente podem causar falhas no sistema e prejudicar a qualidade das informações armazenadas.
+        </p>
+        <br />
+        <p>
+          Para resolver esse problema de forma simples, a equipe pode utilizar expressões regulares. Essa solução não depende de uma linguagem de programação específica, pois a lógica da Regex pode ser aplicada em diferentes ambientes, como sistemas web, editores de texto, planilhas e linguagens de programação.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">2. Problema identificado</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>E-mail sem arroba</h3>
+          <p>Exemplo: <code>usuarioemail.com</code></p>
+          <p>O endereço não possui o caractere obrigatório <code>@</code>.</p>
+        </div>
+        <div class="card">
+          <h3>E-mail sem domínio</h3>
+          <p>Exemplo: <code>usuario@</code></p>
+          <p>O endereço termina antes de informar o serviço ou domínio.</p>
+        </div>
+        <div class="card">
+          <h3>E-mail sem extensão</h3>
+          <p>Exemplo: <code>usuario@email</code></p>
+          <p>O endereço não possui uma extensão como <code>.com</code> ou <code>.br</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">3. Proposta de solução</h2>
+      <div class="text-box">
+        <p>
+          A solução proposta é criar uma regra de validação capaz de verificar se o e-mail possui uma estrutura mínima aceitável. Para isso, o padrão deve conferir se existe uma parte antes do arroba, uma parte depois do arroba, um ponto e uma extensão final.
+        </p>
+        <div class="regex-box">usuario@dominio.extensao</div>
+        <br />
+        <p>
+          Essa validação não garante que o e-mail realmente exista, mas ajuda a impedir formatos claramente incorretos. Em um sistema real, a verificação completa poderia ser complementada com confirmação por envio de mensagem ao endereço informado.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">4. Expressão regular utilizada</h2>
+      <div class="text-box">
+        <p>Para a validação básica, pode ser utilizada a seguinte expressão regular:</p>
+        <div class="regex-box">^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$</div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Parte da expressão</th>
+            <th>Função na validação</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>^</code></td>
+            <td>Marca o início do texto, evitando que a validação comece no meio da informação.</td>
+          </tr>
+          <tr>
+            <td><code>[\w.-]+</code></td>
+            <td>Permite letras, números, underline, ponto e hífen na parte do usuário.</td>
+          </tr>
+          <tr>
+            <td><code>@</code></td>
+            <td>Exige a presença do arroba, elemento obrigatório em um endereço de e-mail.</td>
+          </tr>
+          <tr>
+            <td><code>[\w.-]+</code></td>
+            <td>Valida a parte referente ao domínio, como gmail, outlook ou nome de empresa.</td>
+          </tr>
+          <tr>
+            <td><code>\.</code></td>
+            <td>Representa o ponto literal antes da extensão.</td>
+          </tr>
+          <tr>
+            <td><code>[a-zA-Z]{2,}</code></td>
+            <td>Exige uma extensão com pelo menos duas letras, como com, br, org ou net.</td>
+          </tr>
+          <tr>
+            <td><code>$</code></td>
+            <td>Marca o final do texto, impedindo caracteres extras depois da extensão.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2 class="section-title">5. Exemplos de validação</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>E-mail informado</th>
+            <th>Resultado esperado</th>
+            <th>Motivo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>aluno@email.com</code></td>
+            <td>Válido</td>
+            <td>Possui usuário, arroba, domínio e extensão.</td>
+          </tr>
+          <tr>
+            <td><code>contato@empresa.com.br</code></td>
+            <td>Válido</td>
+            <td>Possui domínio com mais de uma parte.</td>
+          </tr>
+          <tr>
+            <td><code>usuarioemail.com</code></td>
+            <td>Inválido</td>
+            <td>Não possui arroba.</td>
+          </tr>
+          <tr>
+            <td><code>usuario@</code></td>
+            <td>Inválido</td>
+            <td>Não possui domínio nem extensão.</td>
+          </tr>
+          <tr>
+            <td><code>usuario@email</code></td>
+            <td>Inválido</td>
+            <td>Não possui ponto e extensão final.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="teste">
+      <h2 class="section-title">6. Aplicação prática</h2>
+      <div class="validator">
+        <label for="email">Digite um e-mail para testar:</label>
+        <input type="text" id="email" placeholder="exemplo@email.com" />
+        <button onclick="validarEmail()">Validar e-mail</button>
+        <div id="resultado"></div>
+      </div>
+      <div class="note">
+        Esta demonstração usa JavaScript apenas para mostrar o funcionamento da validação. A ideia principal, porém, é a regra da expressão regular, que poderia ser aplicada em diferentes linguagens ou ferramentas.
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">7. Validação moderna em aplicações</h2>
+      <div class="text-box">
+        <p>
+          Embora a validação com expressões regulares seja bastante utilizada, muitos sistemas modernos também utilizam bibliotecas específicas de validação. Essas bibliotecas ajudam a organizar regras, melhorar a manutenção do código e reduzir erros durante o desenvolvimento.
+        </p>
+        <br />
+        <p>
+          Entre as bibliotecas mais utilizadas estão Zod, Yup e Joi. Elas permitem validar dados como e-mails, senhas, números e formulários completos utilizando estruturas prontas e mais simples de compreender.
+        </p>
+        <br />
+        <p>
+          Um exemplo moderno utilizando a biblioteca Zod seria:
+        </p>
+
+        <div class="regex-box">
+const schema = z.object({
+  email: z.email()
+});
+        </div>
+
+        <br />
+        <p>
+          Nesse caso, a própria biblioteca realiza a validação do formato do e-mail internamente. Mesmo assim, muitas dessas ferramentas continuam utilizando expressões regulares em segundo plano.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">8. Limitações da solução</h2>
+      <div class="text-box">
+        <p>
+          A expressão regular apresentada valida o formato básico do e-mail, mas não confirma se o endereço realmente existe ou se a caixa de entrada está ativa. Por isso, em sistemas profissionais, essa validação deve ser vista como uma primeira etapa. Uma validação mais completa pode incluir confirmação por e-mail, verificação de domínio e regras específicas do sistema.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">9. Conclusão</h2>
+      <div class="text-box">
+        <p>
+          A validação de e-mails com expressões regulares é uma solução simples, prática e eficiente para reduzir erros de preenchimento em sistemas. No cenário apresentado, a equipe poderia criar um padrão Regex para verificar a estrutura do e-mail antes de aceitar o dado informado pelo usuário. Com isso, o sistema passa a trabalhar com informações mais organizadas e confiáveis, diminuindo falhas em cadastros, notificações e processos de comunicação.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Trabalho sobre Expressões Regulares aplicado à validação de e-mail</p>
+  </footer>
+
+  <script>
+    function validarEmail() {
+      const email = document.getElementById("email").value.trim();
+      const resultado = document.getElementById("resultado");
+      const regex = /^[\w.-]+@[\w.-]+\.[a-zA-Z]{2,}$/;
+
+      if (regex.test(email)) {
+        resultado.textContent = "O e-mail informado possui um formato válido.";
+        resultado.className = "valido";
+      } else {
+        resultado.textContent = "O e-mail informado não possui um formato válido. Verifique usuário, arroba, domínio e extensão.";
+        resultado.className = "invalido";
+      }
+    }
+  </script>
+</body>
+</html>
